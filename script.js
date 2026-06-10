@@ -1,6 +1,7 @@
 // -------------------------------------------------------------
 // EcoTrace Application State & Configuration
 // -------------------------------------------------------------
+"use strict";
 
 // Active user session data
 let userProfile = {
@@ -29,7 +30,7 @@ let breakdownChart = null;
 let historyChart = null;
 
 // Mock Leaderboard users
-let mockUsers = [
+const mockUsers = [
     { name: "Sophia Green", avatar: "🦊", score: 180.5, points: 950 },
     { name: "Liam River", avatar: "🚲", score: 260.0, points: 720 },
     { name: "Emma Forest", avatar: "🐼", score: 320.2, points: 610 },
@@ -104,10 +105,137 @@ const SMART_TIPS = [
     { title: "Recycle Smart", desc: "Recycling 1 ton of paper saves 17 trees, 7,000 gallons of water, and 4,100 kilowatt-hours of electricity.", icon: "fa-recycle" }
 ];
 
+// DOM Caching Object
+const DOM = {
+    onboardingModal: null,
+    onboardingForm: null,
+    usernameInput: null,
+    monthlyTargetInput: null,
+    editProfileModal: null,
+    editProfileForm: null,
+    editUsernameInput: null,
+    editMonthlyTargetInput: null,
+    headerAvatar: null,
+    headerName: null,
+    userPointsBadge: null,
+    dashboardTargetLabel: null,
+    themeToggleBtn: null,
+    pageTitle: null,
+    pageSubtitle: null,
+    dashboardEmissions: null,
+    dashboardTrees: null,
+    dashboardRank: null,
+    dashboardRankProgress: null,
+    dashboardProgressBar: null,
+    progressPercentage: null,
+    progressStatus: null,
+    treeForest: null,
+    treeCounterText: null,
+    quickTipTitle: null,
+    quickTipDesc: null,
+    quickTipIcon: null,
+    calcCarInput: null,
+    calcEvInput: null,
+    calcPublicInput: null,
+    calcFlightsInput: null,
+    calcElectricityInput: null,
+    calcCleanEnergyInput: null,
+    calcGasInput: null,
+    calcDietSelect: null,
+    calcWasteSelect: null,
+    calcRecyclingCheckbox: null,
+    calcResultsCard: null,
+    resultsScoreValue: null,
+    resultsValTransport: null,
+    resultsValEnergy: null,
+    resultsValDiet: null,
+    resultsBarTransport: null,
+    resultsBarEnergy: null,
+    resultsBarDiet: null,
+    resultsComparison: null,
+    challengesContainer: null,
+    leaderboardMyRank: null,
+    leaderboardListContainer: null,
+    aiChatOutput: null,
+    aiAnalyzeBtn: null,
+    offsetAnnualCo2: null,
+    offsetDetailsTrees: null,
+    offsetDetailsSolar: null,
+    offsetDetailsTrash: null,
+    toastNotification: null,
+    toastMessage: null,
+    currentDate: null
+};
+
+// Initialize DOM cache lookup
+function initDOMCache() {
+    DOM.onboardingModal = document.getElementById("onboarding-modal");
+    DOM.onboardingForm = document.getElementById("onboarding-form");
+    DOM.usernameInput = document.getElementById("username");
+    DOM.monthlyTargetInput = document.getElementById("monthly-target");
+    DOM.editProfileModal = document.getElementById("profile-modal");
+    DOM.editProfileForm = document.getElementById("edit-profile-form");
+    DOM.editUsernameInput = document.getElementById("edit-username");
+    DOM.editMonthlyTargetInput = document.getElementById("edit-monthly-target");
+    DOM.headerAvatar = document.getElementById("header-avatar");
+    DOM.headerName = document.getElementById("header-name");
+    DOM.userPointsBadge = document.getElementById("user-points");
+    DOM.dashboardTargetLabel = document.getElementById("dashboard-target-label");
+    DOM.themeToggleBtn = document.getElementById("theme-toggle");
+    DOM.pageTitle = document.getElementById("page-title");
+    DOM.pageSubtitle = document.getElementById("page-subtitle");
+    DOM.dashboardEmissions = document.getElementById("dashboard-score");
+    DOM.dashboardTrees = document.getElementById("dashboard-trees");
+    DOM.dashboardRank = document.getElementById("dashboard-rank");
+    DOM.dashboardRankProgress = document.getElementById("rank-progress");
+    DOM.dashboardProgressBar = document.getElementById("dashboard-progress-bar");
+    DOM.progressPercentage = document.getElementById("progress-percentage");
+    DOM.progressStatus = document.getElementById("progress-status");
+    DOM.treeForest = document.getElementById("tree-forest");
+    DOM.treeCounterText = document.getElementById("tree-counter-text");
+    DOM.quickTipTitle = document.getElementById("quick-tip-title");
+    DOM.quickTipDesc = document.getElementById("quick-tip-desc");
+    DOM.quickTipIcon = document.querySelector(".tip-icon");
+    DOM.calcCarInput = document.getElementById("input-car");
+    DOM.calcEvInput = document.getElementById("input-ev");
+    DOM.calcPublicInput = document.getElementById("input-public");
+    DOM.calcFlightsInput = document.getElementById("input-flights");
+    DOM.calcElectricityInput = document.getElementById("input-electricity");
+    DOM.calcCleanEnergyInput = document.getElementById("input-clean-energy");
+    DOM.calcGasInput = document.getElementById("input-gas");
+    DOM.calcDietSelect = document.getElementById("input-diet");
+    DOM.calcWasteSelect = document.getElementById("input-waste");
+    DOM.calcRecyclingCheckbox = document.getElementById("input-recycling");
+    DOM.calcResultsCard = document.getElementById("calc-results-card");
+    DOM.resultsScoreValue = document.getElementById("results-score-value");
+    DOM.resultsValTransport = document.getElementById("results-val-transport");
+    DOM.resultsValEnergy = document.getElementById("results-val-energy");
+    DOM.resultsValDiet = document.getElementById("results-val-diet");
+    DOM.resultsBarTransport = document.getElementById("breakdown-bar-transport");
+    DOM.resultsBarEnergy = document.getElementById("breakdown-bar-energy");
+    DOM.resultsBarDiet = document.getElementById("breakdown-bar-diet");
+    DOM.resultsComparison = document.getElementById("results-comparison");
+    DOM.challengesContainer = document.getElementById("challenges-container");
+    DOM.leaderboardMyRank = document.getElementById("leaderboard-my-rank");
+    DOM.leaderboardListContainer = document.getElementById("leaderboard-list-container");
+    DOM.aiChatOutput = document.getElementById("ai-chat-output");
+    DOM.aiAnalyzeBtn = document.getElementById("ai-analyze-btn");
+    DOM.offsetAnnualCo2 = document.getElementById("offset-annual-co2");
+    DOM.offsetDetailsTrees = document.getElementById("offset-details-trees");
+    DOM.offsetDetailsSolar = document.getElementById("offset-details-solar");
+    DOM.offsetDetailsTrash = document.getElementById("offset-details-trash");
+    DOM.toastNotification = document.getElementById("toast-notification");
+    DOM.toastMessage = document.getElementById("toast-message");
+    DOM.currentDate = document.getElementById("current-date");
+}
+
 // -------------------------------------------------------------
 // Application Initializer
 // -------------------------------------------------------------
 document.addEventListener("DOMContentLoaded", () => {
+    // 0. Initialize DOM elements cache
+    initDOMCache();
+
     // 1. Theme Configuration
     initTheme();
 
@@ -138,46 +266,81 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // -------------------------------------------------------------
+// XSS Safety Escaper
+// -------------------------------------------------------------
+function escapeHTML(str) {
+    if (typeof str !== 'string') return str;
+    return str.replace(/[&<>"']/g, (match) => {
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#x27;'
+        };
+        return map[match];
+    });
+}
+
+// Format markdown bolding safely in text
+function formatAIAdvice(message) {
+    const escaped = escapeHTML(message);
+    return escaped.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+}
+
+// -------------------------------------------------------------
 // Profile & Onboarding Handlers
 // -------------------------------------------------------------
 function loadProfile() {
     const saved = localStorage.getItem("ecotrace_user");
     if (saved) {
-        userProfile = JSON.parse(saved);
-        document.getElementById("onboarding-modal").classList.add("hidden");
+        try {
+            Object.assign(userProfile, JSON.parse(saved));
+        } catch (e) {
+            console.error("Failed to parse user profile. Resetting.", e);
+        }
+        if (DOM.onboardingModal) DOM.onboardingModal.classList.add("hidden");
         updateSidebarProfile();
     } else {
-        document.getElementById("onboarding-modal").classList.remove("hidden");
+        if (DOM.onboardingModal) DOM.onboardingModal.classList.remove("hidden");
     }
 }
 
 // Handle Form Submission for Onboarding
-document.getElementById("onboarding-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const nameInput = document.getElementById("username").value.trim();
-    const avatarInput = document.querySelector('input[name="avatar"]:checked').value;
-    const targetInput = parseInt(document.getElementById("monthly-target").value) || 400;
+if (DOM.onboardingForm || document.getElementById("onboarding-form")) {
+    const onboardForm = DOM.onboardingForm || document.getElementById("onboarding-form");
+    onboardForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameInput = (DOM.usernameInput ? DOM.usernameInput.value : document.getElementById("username").value).trim();
+        const avatarChecked = document.querySelector('input[name="avatar"]:checked');
+        const avatarInput = avatarChecked ? avatarChecked.value : "🌿";
+        const targetRaw = parseInt(DOM.monthlyTargetInput ? DOM.monthlyTargetInput.value : document.getElementById("monthly-target").value);
+        
+        // Validation
+        const targetInput = (isNaN(targetRaw) || targetRaw < 50 || targetRaw > 2000) ? 400 : targetRaw;
 
-    userProfile.name = nameInput;
-    userProfile.avatar = avatarInput;
-    userProfile.target = targetInput;
-    userProfile.points = 0;
-    userProfile.completedChallenges = [];
-    userProfile.joinedChallenges = [];
-    userProfile.history = [380, 350, 310];
+        userProfile.name = nameInput;
+        userProfile.avatar = avatarInput;
+        userProfile.target = targetInput;
+        userProfile.points = 0;
+        userProfile.completedChallenges = [];
+        userProfile.joinedChallenges = [];
+        userProfile.history = [380, 350, 310];
 
-    saveProfile();
-    
-    // Hide onboarding overlay with animation
-    document.getElementById("onboarding-modal").style.opacity = 0;
-    setTimeout(() => {
-        document.getElementById("onboarding-modal").classList.add("hidden");
-        // recalculate to update UI
-        performFootprintCalculation();
-        updateLeaderboard();
-        showToast(`Welcome ${nameInput}! Let's make a difference.`);
-    }, 300);
-});
+        saveProfile();
+        
+        // Hide onboarding overlay with animation
+        const onboardModal = DOM.onboardingModal || document.getElementById("onboarding-modal");
+        onboardModal.style.opacity = "0";
+        setTimeout(() => {
+            onboardModal.classList.add("hidden");
+            // recalculate to update UI
+            performFootprintCalculation();
+            updateLeaderboard();
+            showToast(`Welcome ${escapeHTML(nameInput)}! Let's make a difference.`);
+        }, 300);
+    });
+}
 
 function saveProfile() {
     localStorage.setItem("ecotrace_user", JSON.stringify(userProfile));
@@ -185,36 +348,49 @@ function saveProfile() {
 }
 
 function updateSidebarProfile() {
-    document.getElementById("header-avatar").innerText = userProfile.avatar || "🌿";
-    document.getElementById("header-name").innerText = userProfile.name || "Eco Explorer";
-    document.getElementById("user-points").innerHTML = `<i class="fa-solid fa-star"></i> ${userProfile.points} Points`;
-    document.getElementById("dashboard-target-label").innerText = `Target: ${userProfile.target} kg CO₂`;
+    if (DOM.headerAvatar) DOM.headerAvatar.textContent = userProfile.avatar || "🌿";
+    if (DOM.headerName) DOM.headerName.textContent = userProfile.name || "Eco Explorer";
+    if (DOM.userPointsBadge) {
+        DOM.userPointsBadge.innerHTML = `<i class="fa-solid fa-star" aria-hidden="true"></i> ${userProfile.points} Points`;
+    }
+    if (DOM.dashboardTargetLabel) DOM.dashboardTargetLabel.textContent = `Target: ${userProfile.target} kg CO₂`;
 }
 
 function openEditProfile() {
-    document.getElementById("edit-username").value = userProfile.name;
-    document.getElementById("edit-monthly-target").value = userProfile.target;
+    if (DOM.editUsernameInput) DOM.editUsernameInput.value = userProfile.name;
+    if (DOM.editMonthlyTargetInput) DOM.editMonthlyTargetInput.value = userProfile.target;
     toggleModal("profile-modal", true);
 }
 
-document.getElementById("edit-profile-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    userProfile.name = document.getElementById("edit-username").value.trim();
-    userProfile.target = parseInt(document.getElementById("edit-monthly-target").value) || 400;
-    saveProfile();
-    performFootprintCalculation();
-    updateLeaderboard();
-    toggleModal("profile-modal", false);
-    showToast("Profile settings updated successfully!");
-});
+if (DOM.editProfileForm || document.getElementById("edit-profile-form")) {
+    const editForm = DOM.editProfileForm || document.getElementById("edit-profile-form");
+    editForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editName = DOM.editUsernameInput.value.trim();
+        const editTargetRaw = parseInt(DOM.editMonthlyTargetInput.value);
+
+        // Validation
+        const editTarget = (isNaN(editTargetRaw) || editTargetRaw < 50 || editTargetRaw > 2000) ? 400 : editTargetRaw;
+
+        userProfile.name = editName;
+        userProfile.target = editTarget;
+        
+        saveProfile();
+        performFootprintCalculation();
+        updateLeaderboard();
+        toggleModal("profile-modal", false);
+        showToast("Profile settings updated successfully!");
+    });
+}
 
 function toggleModal(modalId, isVisible) {
     const modal = document.getElementById(modalId);
+    if (!modal) return;
     if (isVisible) {
         modal.classList.remove("hidden");
-        modal.style.opacity = 1;
+        modal.style.opacity = "1";
     } else {
-        modal.style.opacity = 0;
+        modal.style.opacity = "0";
         setTimeout(() => modal.classList.add("hidden"), 300);
     }
 }
@@ -227,25 +403,27 @@ function initTheme() {
     document.documentElement.setAttribute("data-theme", savedTheme);
     updateThemeToggleButton(savedTheme);
 
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        const currentTheme = document.documentElement.getAttribute("data-theme");
-        const nextTheme = currentTheme === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", nextTheme);
-        localStorage.setItem("ecotrace_theme", nextTheme);
-        updateThemeToggleButton(nextTheme);
-        // Refresh charts color styles for dark mode compatibility
-        if (breakdownChart && historyChart) {
-            updateChartsColors(nextTheme);
-        }
-    });
+    if (DOM.themeToggleBtn) {
+        DOM.themeToggleBtn.addEventListener("click", () => {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            const nextTheme = currentTheme === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", nextTheme);
+            localStorage.setItem("ecotrace_theme", nextTheme);
+            updateThemeToggleButton(nextTheme);
+            // Refresh charts color styles for dark mode compatibility
+            if (breakdownChart && historyChart) {
+                updateChartsColors(nextTheme);
+            }
+        });
+    }
 }
 
 function updateThemeToggleButton(theme) {
-    const btn = document.getElementById("theme-toggle");
+    if (!DOM.themeToggleBtn) return;
     if (theme === "dark") {
-        btn.innerHTML = `<i class="fa-solid fa-sun"></i> <span>Light Mode</span>`;
+        DOM.themeToggleBtn.innerHTML = `<i class="fa-solid fa-sun" aria-hidden="true"></i> <span>Light Mode</span>`;
     } else {
-        btn.innerHTML = `<i class="fa-solid fa-moon"></i> <span>Dark Mode</span>`;
+        DOM.themeToggleBtn.innerHTML = `<i class="fa-solid fa-moon" aria-hidden="true"></i> <span>Dark Mode</span>`;
     }
 }
 
@@ -264,11 +442,13 @@ function setupNavigation() {
 }
 
 function switchTab(tabName) {
-    // Update active nav link
+    // Update active nav link and ARIA states
     document.querySelectorAll(".nav-item").forEach(link => {
         link.classList.remove("active");
+        link.setAttribute("aria-selected", "false");
         if (link.getAttribute("data-tab") === tabName) {
             link.classList.add("active");
+            link.setAttribute("aria-selected", "true");
         }
     });
 
@@ -278,8 +458,10 @@ function switchTab(tabName) {
         pane.classList.remove("active");
     });
     const targetPane = document.getElementById(`tab-${tabName}`);
-    targetPane.classList.remove("hidden");
-    targetPane.classList.add("active");
+    if (targetPane) {
+        targetPane.classList.remove("hidden");
+        targetPane.classList.add("active");
+    }
 
     // Update Title Banner
     const titles = {
@@ -289,8 +471,11 @@ function switchTab(tabName) {
         "leaderboard": ["Global Eco Leaderboard", "Compare your metrics with other eco warriors globally."],
         "ai-advisor": ["AI Eco-Coach Chat", "Simulate artificial intelligence insights on your current metrics."]
     };
-    document.getElementById("page-title").innerText = titles[tabName][0];
-    document.getElementById("page-subtitle").innerText = titles[tabName][1];
+    
+    if (titles[tabName]) {
+        if (DOM.pageTitle) DOM.pageTitle.textContent = titles[tabName][0];
+        if (DOM.pageSubtitle) DOM.pageSubtitle.textContent = titles[tabName][1];
+    }
 
     // Specific triggers on switching tabs
     if (tabName === "dashboard") {
@@ -316,7 +501,7 @@ function updateSliderVal(sliderId, unit) {
     const slider = document.getElementById(`input-${sliderId}`);
     const display = document.getElementById(`val-${sliderId}`);
     if (slider && display) {
-        display.innerText = `${slider.value} ${unit}`;
+        display.textContent = `${slider.value} ${unit}`;
     }
 }
 
@@ -325,13 +510,18 @@ function switchCalcStep(stepId) {
         pane.classList.add("hidden");
         pane.classList.remove("active");
     });
-    document.getElementById(stepId).classList.remove("hidden");
-    document.getElementById(stepId).classList.add("active");
+    const pane = document.getElementById(stepId);
+    if (pane) {
+        pane.classList.remove("hidden");
+        pane.classList.add("active");
+    }
 
     document.querySelectorAll(".calc-tab-btn").forEach(btn => {
         btn.classList.remove("active");
+        btn.setAttribute("aria-selected", "false");
         if (btn.getAttribute("onclick").includes(stepId)) {
             btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
         }
     });
 }
@@ -339,119 +529,153 @@ function switchCalcStep(stepId) {
 // -------------------------------------------------------------
 // Math Logic & Metrics Computations
 // -------------------------------------------------------------
-function performFootprintCalculation(isSilent = false) {
-    // Inputs extraction
-    const car = parseFloat(document.getElementById("input-car").value) || 0;
-    const ev = parseFloat(document.getElementById("input-ev").value) || 0;
-    const transit = parseFloat(document.getElementById("input-public").value) || 0;
-    const flights = parseFloat(document.getElementById("input-flights").value) || 0;
-    
-    const electricity = parseFloat(document.getElementById("input-electricity").value) || 0;
-    const cleanEnergyShare = parseFloat(document.getElementById("input-clean-energy").value) || 0;
-    const gas = parseFloat(document.getElementById("input-gas").value) || 0;
-    
-    const dietVal = parseFloat(document.getElementById("input-diet").value) || 200;
-    const wasteVal = parseFloat(document.getElementById("input-waste").value) || 30;
-    const recyclingChecked = document.getElementById("input-recycling").checked;
+function getCalculatorInputs() {
+    return {
+        car: parseFloat(DOM.calcCarInput ? DOM.calcCarInput.value : (document.getElementById("input-car") ? document.getElementById("input-car").value : 0)) || 0,
+        ev: parseFloat(DOM.calcEvInput ? DOM.calcEvInput.value : (document.getElementById("input-ev") ? document.getElementById("input-ev").value : 0)) || 0,
+        transit: parseFloat(DOM.calcPublicInput ? DOM.calcPublicInput.value : (document.getElementById("input-public") ? document.getElementById("input-public").value : 0)) || 0,
+        flights: parseFloat(DOM.calcFlightsInput ? DOM.calcFlightsInput.value : (document.getElementById("input-flights") ? document.getElementById("input-flights").value : 0)) || 0,
+        electricity: parseFloat(DOM.calcElectricityInput ? DOM.calcElectricityInput.value : (document.getElementById("input-electricity") ? document.getElementById("input-electricity").value : 0)) || 0,
+        cleanEnergyShare: parseFloat(DOM.calcCleanEnergyInput ? DOM.calcCleanEnergyInput.value : (document.getElementById("input-clean-energy") ? document.getElementById("input-clean-energy").value : 0)) || 0,
+        gas: parseFloat(DOM.calcGasInput ? DOM.calcGasInput.value : (document.getElementById("input-gas") ? document.getElementById("input-gas").value : 0)) || 0,
+        dietVal: parseFloat(DOM.calcDietSelect ? DOM.calcDietSelect.value : (document.getElementById("input-diet") ? document.getElementById("input-diet").value : 200)) || 200,
+        wasteVal: parseFloat(DOM.calcWasteSelect ? DOM.calcWasteSelect.value : (document.getElementById("input-waste") ? document.getElementById("input-waste").value : 30)) || 30,
+        recycling: DOM.calcRecyclingCheckbox ? DOM.calcRecyclingCheckbox.checked : (document.getElementById("input-recycling") ? document.getElementById("input-recycling").checked : true)
+    };
+}
 
-    // Formulas
+function calculateEmissions(inputs) {
     // We multiply weekly vehicle travels by 4.33 to obtain monthly approximations
-    const transportEmissions = (car * COEFF.car_petrol * 4.33) + 
-                                (ev * COEFF.ev_electricity * 4.33) + 
-                                (transit * COEFF.public_transit * 4.33) + 
-                                ((flights * COEFF.flight_short) / 12);
+    const transport = (inputs.car * COEFF.car_petrol * 4.33) + 
+                      (inputs.ev * COEFF.ev_electricity * 4.33) + 
+                      (inputs.transit * COEFF.public_transit * 4.33) + 
+                      ((inputs.flights * COEFF.flight_short) / 12);
 
-    const electricityEmissions = electricity * COEFF.electricity_kwh * (1 - cleanEnergyShare / 100);
-    const gasEmissions = gas * COEFF.gas_m3;
-    const energyEmissions = electricityEmissions + gasEmissions;
+    const electricityEmissions = inputs.electricity * COEFF.electricity_kwh * (1 - inputs.cleanEnergyShare / 100);
+    const gasEmissions = inputs.gas * COEFF.gas_m3;
+    const energy = electricityEmissions + gasEmissions;
 
-    const recyclingReduction = recyclingChecked ? 15 : 0;
-    const dietLifestyleEmissions = Math.max(0, dietVal + wasteVal - recyclingReduction);
+    const recyclingReduction = inputs.recycling ? 15 : 0;
+    const diet = Math.max(0, inputs.dietVal + inputs.wasteVal - recyclingReduction);
 
-    const totalEmissions = transportEmissions + energyEmissions + dietLifestyleEmissions;
+    const total = transport + energy + diet;
+    return { total, transport, energy, diet };
+}
+
+function performFootprintCalculation(isSilent = false) {
+    const inputs = getCalculatorInputs();
+    const emissions = calculateEmissions(inputs);
 
     // Update state
-    userProfile.currentScore = totalEmissions;
+    userProfile.currentScore = emissions.total;
     
     // Auto-update UI
     if (!isSilent) {
-        document.getElementById("calc-results-card").classList.remove("hidden");
-        document.getElementById("results-score-value").innerText = totalEmissions.toFixed(2);
+        if (DOM.calcResultsCard) DOM.calcResultsCard.classList.remove("hidden");
+        if (DOM.resultsScoreValue) DOM.resultsScoreValue.textContent = emissions.total.toFixed(2);
         
-        document.getElementById("results-val-transport").innerText = `${transportEmissions.toFixed(0)} kg`;
-        document.getElementById("results-val-energy").innerText = `${energyEmissions.toFixed(0)} kg`;
-        document.getElementById("results-val-diet").innerText = `${dietLifestyleEmissions.toFixed(0)} kg`;
+        if (DOM.resultsValTransport) DOM.resultsValTransport.textContent = `${emissions.transport.toFixed(0)} kg`;
+        if (DOM.resultsValEnergy) DOM.resultsValEnergy.textContent = `${emissions.energy.toFixed(0)} kg`;
+        if (DOM.resultsValDiet) DOM.resultsValDiet.textContent = `${emissions.diet.toFixed(0)} kg`;
 
         // Calculate maximum component for bar widths
-        const maxVal = Math.max(transportEmissions, energyEmissions, dietLifestyleEmissions, 1);
-        document.getElementById("breakdown-bar-transport").style.width = `${(transportEmissions / maxVal) * 100}%`;
-        document.getElementById("breakdown-bar-energy").style.width = `${(energyEmissions / maxVal) * 100}%`;
-        document.getElementById("breakdown-bar-diet").style.width = `${(dietLifestyleEmissions / maxVal) * 100}%`;
+        const maxVal = Math.max(emissions.transport, emissions.energy, emissions.diet, 1);
+        if (DOM.resultsBarTransport) DOM.resultsBarTransport.style.width = `${(emissions.transport / maxVal) * 100}%`;
+        if (DOM.resultsBarEnergy) DOM.resultsBarEnergy.style.width = `${(emissions.energy / maxVal) * 100}%`;
+        if (DOM.resultsBarDiet) DOM.resultsBarDiet.style.width = `${(emissions.diet / maxVal) * 100}%`;
 
         // Target comparisons
-        const compBadge = document.getElementById("results-comparison");
-        const ratio = totalEmissions / userProfile.target;
-        if (ratio <= 0.8) {
-            compBadge.innerText = `🌱 Excellent! ${(100 - ratio*100).toFixed(0)}% below target limit`;
-            compBadge.className = "comparison-badge badge-success";
-        } else if (ratio <= 1.0) {
-            compBadge.innerText = `👍 Good! Within target bounds`;
-            compBadge.className = "comparison-badge badge-success";
-        } else {
-            compBadge.innerText = `⚠️ Over budget by ${(ratio*100 - 100).toFixed(0)}%`;
-            compBadge.className = "comparison-badge badge-warning text-danger";
+        if (DOM.resultsComparison) {
+            const ratio = emissions.total / userProfile.target;
+            if (ratio <= 0.8) {
+                DOM.resultsComparison.textContent = `🌱 Excellent! ${(100 - ratio*100).toFixed(0)}% below target limit`;
+                DOM.resultsComparison.className = "comparison-badge badge-success";
+            } else if (ratio <= 1.0) {
+                DOM.resultsComparison.textContent = `👍 Good! Within target bounds`;
+                DOM.resultsComparison.className = "comparison-badge badge-success";
+            } else {
+                DOM.resultsComparison.textContent = `⚠️ Over budget by ${(ratio*100 - 100).toFixed(0)}%`;
+                DOM.resultsComparison.className = "comparison-badge badge-warning text-danger";
+            }
         }
 
         // Show scroll results highlight
-        document.getElementById("calc-results-card").scrollIntoView({ behavior: 'smooth' });
+        if (DOM.calcResultsCard) {
+            DOM.calcResultsCard.scrollIntoView({ behavior: 'smooth' });
+        }
         showToast("Carbon footprint re-calculated!");
     }
 
-    updateDashboardKPIs(totalEmissions, transportEmissions, energyEmissions, dietLifestyleEmissions);
+    updateDashboardKPIs(emissions.total, emissions.transport, emissions.energy, emissions.diet);
 }
 
 function updateDashboardKPIs(total, transport, energy, diet) {
     // Current total
-    document.getElementById("dashboard-score").innerText = `${total.toFixed(2)} kg`;
+    if (DOM.dashboardEmissions) DOM.dashboardEmissions.textContent = `${total.toFixed(2)} kg`;
 
     // Progress limit bar
     const ratio = Math.min(total / userProfile.target, 1);
-    const progressFill = document.getElementById("dashboard-progress-bar");
-    const progressPerc = document.getElementById("progress-percentage");
-    const progressStatus = document.getElementById("progress-status");
-
-    progressFill.style.width = `${ratio * 100}%`;
-    progressPerc.innerText = `${(ratio * 100).toFixed(0)}% of monthly target limit (${userProfile.target} kg) used`;
+    
+    if (DOM.dashboardProgressBar) DOM.dashboardProgressBar.style.width = `${ratio * 100}%`;
+    if (DOM.progressPercentage) {
+        DOM.progressPercentage.textContent = `${(ratio * 100).toFixed(0)}% of monthly target limit (${userProfile.target} kg) used`;
+    }
 
     if (total <= userProfile.target) {
-        progressFill.style.background = "linear-gradient(90deg, var(--color-accent) 0%, var(--color-primary) 100%)";
-        progressStatus.innerText = "Excellent! Under budget";
-        progressStatus.className = "text-success";
-        document.getElementById("emissions-status").innerText = "Under monthly cap Limit";
-        document.getElementById("emissions-status").className = "trend trend-success";
+        if (DOM.dashboardProgressBar) {
+            DOM.dashboardProgressBar.style.background = "linear-gradient(90deg, var(--color-accent) 0%, var(--color-primary) 100%)";
+        }
+        if (DOM.progressStatus) {
+            DOM.progressStatus.textContent = "Excellent! Under budget";
+            DOM.progressStatus.className = "text-success";
+        }
+        if (DOM.dashboardEmissionsStatus) {
+            DOM.dashboardEmissionsStatus.textContent = "Under monthly cap Limit";
+            DOM.dashboardEmissionsStatus.className = "trend trend-success";
+        } else {
+            const el = document.getElementById("emissions-status");
+            if (el) {
+                el.textContent = "Under monthly cap Limit";
+                el.className = "trend trend-success";
+            }
+        }
     } else {
-        progressFill.style.background = "var(--color-danger)";
-        progressStatus.innerText = "Exceeded carbon target limit!";
-        progressStatus.className = "text-danger";
-        document.getElementById("emissions-status").innerText = "Above target budget!";
-        document.getElementById("emissions-status").className = "trend trend-danger";
+        if (DOM.dashboardProgressBar) {
+            DOM.dashboardProgressBar.style.background = "var(--color-danger)";
+        }
+        if (DOM.progressStatus) {
+            DOM.progressStatus.textContent = "Exceeded carbon target limit!";
+            DOM.progressStatus.className = "text-danger";
+        }
+        if (DOM.dashboardEmissionsStatus) {
+            DOM.dashboardEmissionsStatus.textContent = "Above target budget!";
+            DOM.dashboardEmissionsStatus.className = "trend trend-danger";
+        } else {
+            const el = document.getElementById("emissions-status");
+            if (el) {
+                el.textContent = "Above target budget!";
+                el.className = "trend trend-danger";
+            }
+        }
     }
 
     // Equivalent trees planted calculator
     // Annual emission = monthly * 12. Tree absorbs COEFF.tree_absorption (22) kg per year
     const annualCarbon = total * 12;
     const treesNeeded = Math.ceil(annualCarbon / COEFF.tree_absorption);
-    document.getElementById("dashboard-trees").innerText = `${treesNeeded} Trees`;
-    document.getElementById("tree-counter-text").innerHTML = `It takes <strong>${treesNeeded}</strong> mature trees growing for a year to absorb your current footprints.`;
+    if (DOM.dashboardTrees) DOM.dashboardTrees.textContent = `${treesNeeded} Trees`;
+    if (DOM.treeCounterText) {
+        DOM.treeCounterText.innerHTML = `It takes <strong>${treesNeeded}</strong> mature trees growing for a year to absorb your current footprints.`;
+    }
 
     // Render tree visualizer
     renderTreeVisualizer(treesNeeded);
 
     // AI advisor carbon value
-    document.getElementById("offset-annual-co2").innerText = `${annualCarbon.toFixed(2)} kg CO₂`;
-    document.getElementById("offset-details-trees").innerText = treesNeeded.toString();
-    document.getElementById("offset-details-solar").innerText = Math.round(annualCarbon / 1.2).toString(); // ~1.2kg solar equivalent per day
-    document.getElementById("offset-details-trash").innerText = Math.round(annualCarbon / 2.5).toString(); // ~2.5kg recycled garbage equivalent
+    if (DOM.offsetAnnualCo2) DOM.offsetAnnualCo2.textContent = `${annualCarbon.toFixed(2)} kg CO₂`;
+    if (DOM.offsetDetailsTrees) DOM.offsetDetailsTrees.textContent = treesNeeded.toString();
+    if (DOM.offsetDetailsSolar) DOM.offsetDetailsSolar.textContent = Math.round(annualCarbon / 1.2).toString(); // ~1.2kg solar equivalent per day
+    if (DOM.offsetDetailsTrash) DOM.offsetDetailsTrash.textContent = Math.round(annualCarbon / 2.5).toString(); // ~2.5kg recycled garbage equivalent
 
     // Update charts data
     updateChartsData([transport, energy, diet]);
@@ -461,42 +685,53 @@ function updateDashboardKPIs(total, transport, energy, diet) {
 // Visual Tree Offset Renderer
 // -------------------------------------------------------------
 function renderTreeVisualizer(numTrees) {
-    const forest = document.getElementById("tree-forest");
-    forest.innerHTML = "";
+    if (!DOM.treeForest) return;
+    DOM.treeForest.innerHTML = "";
     
+    const fragment = document.createDocumentFragment();
     // We cap visually represented trees at 24 to not crowd the UI
     const maxVisibleTrees = Math.min(numTrees, 24);
     for (let i = 0; i < maxVisibleTrees; i++) {
         const span = document.createElement("span");
         span.className = "forest-tree";
-        span.innerText = "🌳";
+        span.textContent = "🌳";
         span.style.animationDelay = `${i * 0.05}s`;
-        forest.appendChild(span);
+        fragment.appendChild(span);
     }
     
     if (numTrees > 24) {
         const extraSpan = document.createElement("span");
         extraSpan.className = "badge badge-success";
         extraSpan.style.alignSelf = "center";
-        extraSpan.innerText = `+ ${numTrees - 24} more`;
-        forest.appendChild(extraSpan);
+        extraSpan.textContent = `+ ${numTrees - 24} more`;
+        fragment.appendChild(extraSpan);
+    }
+    
+    if (numTrees === 0) {
+        const emptySpan = document.createElement("span");
+        emptySpan.style.fontSize = "0.9rem";
+        emptySpan.style.color = "var(--text-muted)";
+        emptySpan.textContent = "Calculate carbon to grow visual trees.";
+        fragment.appendChild(emptySpan);
     }
 
-    if (numTrees === 0) {
-        forest.innerHTML = `<span style="font-size:0.9rem; color:var(--text-muted);">Calculate carbon to grow visual trees.</span>`;
-    }
+    DOM.treeForest.appendChild(fragment);
 }
 
 // -------------------------------------------------------------
 // Chart.js Configurations
 // -------------------------------------------------------------
 function initCharts() {
+    const chartBreakdownEl = document.getElementById('breakdownChart');
+    const chartHistoryEl = document.getElementById('historyChart');
+    if (!chartBreakdownEl || !chartHistoryEl) return;
+
     const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
     const textPrimary = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim();
     const borderVal = getComputedStyle(document.documentElement).getPropertyValue('--border-color').trim();
 
     // 1. Doughnut Breakdown Chart
-    const ctxBreakdown = document.getElementById('breakdownChart').getContext('2d');
+    const ctxBreakdown = chartBreakdownEl.getContext('2d');
     breakdownChart = new Chart(ctxBreakdown, {
         type: 'doughnut',
         data: {
@@ -527,15 +762,18 @@ function initCharts() {
         }
     });
 
-    // 2. Weekly Line Chart
-    const ctxHistory = document.getElementById('historyChart').getContext('2d');
+    // 2. Weekly Line Chart (Dynamic labels fix)
+    const ctxHistory = chartHistoryEl.getContext('2d');
+    const labels = userProfile.history.map((_, i) => `Week ${i + 1}`);
+    labels.push('Current');
+
     historyChart = new Chart(ctxHistory, {
         type: 'line',
         data: {
-            labels: ['Week 1', 'Week 2', 'Week 3', 'Current'],
+            labels: labels,
             datasets: [{
                 label: 'Monthly CO₂ Run-rate (kg)',
-                data: [...userProfile.history, 0],
+                data: [...userProfile.history, userProfile.currentScore || 0],
                 borderColor: '#4caf50',
                 backgroundColor: 'rgba(76, 175, 80, 0.1)',
                 tension: 0.3,
@@ -580,6 +818,7 @@ function updateChartsData(categoryData) {
 }
 
 function addMockDataPoint() {
+    if (!historyChart) return;
     const lastScore = userProfile.currentScore || 300;
     // create a realistic variations
     const randomized = Math.max(50, lastScore + (Math.random() * 60 - 30));
@@ -589,10 +828,7 @@ function addMockDataPoint() {
     }
     
     // Update labels count
-    const labels = [];
-    for (let i = 0; i < userProfile.history.length; i++) {
-        labels.push(`Week ${i + 1}`);
-    }
+    const labels = userProfile.history.map((_, i) => `Week ${i + 1}`);
     labels.push('Current');
     
     historyChart.data.labels = labels;
@@ -627,8 +863,10 @@ function updateChartsColors(theme) {
 // Challenges Logic
 // -------------------------------------------------------------
 function renderChallenges() {
-    const container = document.getElementById("challenges-container");
-    container.innerHTML = "";
+    if (!DOM.challengesContainer) return;
+    DOM.challengesContainer.innerHTML = "";
+
+    const fragment = document.createDocumentFragment();
 
     CHALLENGES.forEach(ch => {
         const isJoined = userProfile.joinedChallenges.includes(ch.id);
@@ -636,12 +874,12 @@ function renderChallenges() {
 
         let buttonHTML = "";
         if (isCompleted) {
-            buttonHTML = `<button class="btn btn-secondary btn-block" disabled><i class="fa-solid fa-circle-check text-success"></i> Completed</button>`;
+            buttonHTML = `<button class="btn btn-secondary btn-block" disabled><i class="fa-solid fa-circle-check text-success" aria-hidden="true"></i> Completed</button>`;
         } else if (isJoined) {
             buttonHTML = `
                 <div class="challenge-actions">
                     <button class="btn btn-primary btn-block" onclick="completeChallenge('${ch.id}')">Complete Challenge</button>
-                    <button class="btn btn-secondary btn-sm" onclick="quitChallenge('${ch.id}')" title="Leave"><i class="fa-solid fa-xmark"></i></button>
+                    <button class="btn btn-secondary btn-sm" onclick="quitChallenge('${ch.id}')" title="Leave" aria-label="Leave challenge"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                 </div>
             `;
         } else {
@@ -650,11 +888,17 @@ function renderChallenges() {
 
         const card = document.createElement("div");
         card.className = "card glass challenge-card animated fadeIn";
+        
+        const escTitle = escapeHTML(ch.title);
+        const escDesc = escapeHTML(ch.desc);
+        const escDifficulty = escapeHTML(ch.difficulty);
+        const escIcon = escapeHTML(ch.icon);
+
         card.innerHTML = `
             <div class="challenge-info">
-                <span class="challenge-badge ${ch.difficulty}">${ch.difficulty}</span>
-                <h3 class="challenge-title"><i class="${ch.icon} text-success"></i> ${ch.title}</h3>
-                <p class="challenge-desc">${ch.desc}</p>
+                <span class="challenge-badge ${escDifficulty}">${escDifficulty}</span>
+                <h3 class="challenge-title"><i class="${escIcon} text-success" aria-hidden="true"></i> ${escTitle}</h3>
+                <p class="challenge-desc">${escDesc}</p>
             </div>
             <div>
                 <div class="challenge-impact">
@@ -663,13 +907,15 @@ function renderChallenges() {
                 </div>
                 <div class="challenge-impact">
                     <span>Reward:</span>
-                    <span class="text-success"><i class="fa-solid fa-star"></i> +${ch.points} pts</span>
+                    <span class="text-success"><i class="fa-solid fa-star" aria-hidden="true"></i> +${ch.points} pts</span>
                 </div>
                 ${buttonHTML}
             </div>
         `;
-        container.appendChild(card);
+        fragment.appendChild(card);
     });
+
+    DOM.challengesContainer.appendChild(fragment);
 }
 
 function joinChallenge(id) {
@@ -710,9 +956,8 @@ function completeChallenge(id) {
 // Global Leaderboard Rendering
 // -------------------------------------------------------------
 function updateLeaderboard() {
-    const container = document.getElementById("leaderboard-list-container");
-    if (!container) return;
-    container.innerHTML = "";
+    if (!DOM.leaderboardListContainer) return;
+    DOM.leaderboardListContainer.innerHTML = "";
 
     // Insert current user metrics into leaderboard values
     const currentUser = {
@@ -734,6 +979,8 @@ function updateLeaderboard() {
         return a.score - b.score;
     });
 
+    const fragment = document.createDocumentFragment();
+
     list.forEach((user, index) => {
         const rank = index + 1;
         let rankClass = `col-rank rank-${rank}`;
@@ -743,78 +990,74 @@ function updateLeaderboard() {
         else if (rank === 2) rankDisplay = "🥈";
         else if (rank === 3) rankDisplay = "🥉";
 
+        const escName = escapeHTML(user.name);
+        const escAvatar = escapeHTML(user.avatar);
+
         const row = document.createElement("div");
         row.className = `leaderboard-row ${user.isCurrent ? 'my-row' : ''}`;
         row.innerHTML = `
             <div class="${rankClass}">${rankDisplay}</div>
             <div class="col-user">
-                <span class="avatar">${user.avatar}</span>
-                <span>${user.name} ${user.isCurrent ? '(You)' : ''}</span>
+                <span class="avatar">${escAvatar}</span>
+                <span>${escName} ${user.isCurrent ? '(You)' : ''}</span>
             </div>
             <div class="col-carbon">${user.score.toFixed(1)} kg CO₂</div>
-            <div class="col-points"><i class="fa-solid fa-star text-warning"></i> ${user.points}</div>
+            <div class="col-points"><i class="fa-solid fa-star text-warning" aria-hidden="true"></i> ${user.points}</div>
         `;
-        container.appendChild(row);
+        fragment.appendChild(row);
 
         // If this is the current user, update their rank metrics on dashboard
         if (user.isCurrent) {
-            document.getElementById("dashboard-rank").innerText = `#${rank}`;
-            document.getElementById("leaderboard-my-rank").innerText = `Your Rank: #${rank}`;
+            if (DOM.dashboardRank) DOM.dashboardRank.textContent = `#${rank}`;
+            if (DOM.leaderboardMyRank) DOM.leaderboardMyRank.textContent = `Your Rank: #${rank}`;
             
             // Sub-status trends
-            const rankLabel = document.getElementById("rank-progress");
-            if (rank <= 3) {
-                rankLabel.innerText = "Wow! Top-tier Eco Warrior!";
-                rankLabel.className = "trend trend-success";
-            } else {
-                rankLabel.innerText = "Complete challenges to rise";
-                rankLabel.className = "trend trend-info";
+            const rankLabel = DOM.dashboardRankProgress;
+            if (rankLabel) {
+                if (rank <= 3) {
+                    rankLabel.textContent = "Wow! Top-tier Eco Warrior!";
+                    rankLabel.className = "trend trend-success";
+                } else {
+                    rankLabel.textContent = "Complete challenges to rise";
+                    rankLabel.className = "trend trend-info";
+                }
             }
         }
     });
+
+    DOM.leaderboardListContainer.appendChild(fragment);
 }
 
 // -------------------------------------------------------------
 // AI Coach Custom Insights Engine
 // -------------------------------------------------------------
 function triggerAIAnalysis() {
-    const total = userProfile.currentScore;
-    const aiOutput = document.getElementById("ai-chat-output");
+    const inputs = getCalculatorInputs();
+    const emissions = calculateEmissions(inputs);
+    const total = emissions.total;
     
+    if (!DOM.aiChatOutput) return;
+
     // Add user question bubble to chat output
     const userBubble = document.createElement("div");
     userBubble.className = "chat-message user animated fadeIn";
+    const escAvatar = escapeHTML(userProfile.avatar);
     userBubble.innerHTML = `
-        <div class="avatar">${userProfile.avatar}</div>
+        <div class="avatar">${escAvatar}</div>
         <div class="message-bubble">
             <p>Can you analyze my current monthly footprint of ${total ? total.toFixed(1) : 0} kg CO₂ and give me personalized advice?</p>
         </div>
     `;
-    aiOutput.appendChild(userBubble);
-    aiOutput.scrollTop = aiOutput.scrollHeight;
+    DOM.aiChatOutput.appendChild(userBubble);
+    DOM.aiChatOutput.scrollTop = DOM.aiChatOutput.scrollHeight;
 
     // Loading status inside AI button
-    const analyzeBtn = document.getElementById("ai-analyze-btn");
-    analyzeBtn.disabled = true;
-    analyzeBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating custom advice...`;
+    if (DOM.aiAnalyzeBtn) {
+        DOM.aiAnalyzeBtn.disabled = true;
+        DOM.aiAnalyzeBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Generating custom advice...`;
+    }
 
     setTimeout(() => {
-        // Calculate breakdown percentages
-        const car = parseFloat(document.getElementById("input-car").value) || 0;
-        const ev = parseFloat(document.getElementById("input-ev").value) || 0;
-        const transit = parseFloat(document.getElementById("input-public").value) || 0;
-        const flights = parseFloat(document.getElementById("input-flights").value) || 0;
-        const electricity = parseFloat(document.getElementById("input-electricity").value) || 0;
-        const cleanEnergyShare = parseFloat(document.getElementById("input-clean-energy").value) || 0;
-        const gas = parseFloat(document.getElementById("input-gas").value) || 0;
-        const recycling = document.getElementById("input-recycling").checked;
-
-        const tEm = (car * COEFF.car_petrol * 4.33) + (ev * COEFF.ev_electricity * 4.33) + (transit * COEFF.public_transit * 4.33) + ((flights * COEFF.flight_short) / 12);
-        const eEm = (electricity * COEFF.electricity_kwh * (1 - cleanEnergyShare / 100)) + (gas * COEFF.gas_m3);
-        const dietVal = parseFloat(document.getElementById("input-diet").value) || 200;
-        const wasteVal = parseFloat(document.getElementById("input-waste").value) || 30;
-        const dEm = Math.max(0, dietVal + wasteVal - (recycling ? 15 : 0));
-
         let coachMessage = "";
         let actionItems = [];
 
@@ -823,35 +1066,36 @@ function triggerAIAnalysis() {
             coachMessage = "Hello! I noticed you have not calculated your carbon footprint yet. Please input your transportation, home energy, and diet habits in the **Carbon Calculator** tab first so I can analyze real data!";
         } else {
             // Identify highest categories
-            const maxEm = Math.max(tEm, eEm, dEm);
+            const maxEm = Math.max(emissions.transport, emissions.energy, emissions.diet);
             coachMessage = `Analyzing your metrics... Your carbon emissions run-rate is **${total.toFixed(1)} kg CO₂/month**. `;
 
             if (total > userProfile.target) {
-                coachMessage += `You are currently exceeding your goal limit by **${(total - userProfile.target).toFixed(1)} kg**. Let's target your highest emission source: **${maxEm === tEm ? 'Transportation' : maxEm === eEm ? 'Home Energy' : 'Diet & Lifestyle'}**!`;
+                const highestCategory = maxEm === emissions.transport ? 'Transportation' : maxEm === emissions.energy ? 'Home Energy' : 'Diet & Lifestyle';
+                coachMessage += `You are currently exceeding your goal limit by **${(total - userProfile.target).toFixed(1)} kg**. Let's target your highest emission source: **${highestCategory}**!`;
             } else {
                 coachMessage += `Great job! You are currently **under your target goal limit** of ${userProfile.target} kg. Let's optimize it even further.`;
             }
 
             // Create customized action cards
-            if (car > 150) {
+            if (inputs.car > 150) {
                 const travelSavings = (100 * COEFF.car_petrol * 4.33).toFixed(0);
                 actionItems.push(`🚲 **Car Travel reduction**: Reducing your fossil car usage by 100 km per week would cut about **${travelSavings} kg CO₂/month** from your footprint.`);
             }
-            if (flights > 1) {
+            if (inputs.flights > 1) {
                 const flightSavings = (COEFF.flight_short / 12).toFixed(0);
-                actionItems.push(`✈️ **Flight Offset**: You log ${flights} short flights/year. Avoiding just one flight saves **${flightSavings} kg CO₂/month** average.`);
+                actionItems.push(`✈️ **Flight Offset**: You log ${inputs.flights} short flights/year. Avoiding just one flight saves **${flightSavings} kg CO₂/month** average.`);
             }
-            if (electricity > 200 && cleanEnergyShare < 40) {
-                const solarSavings = (electricity * COEFF.electricity_kwh * 0.5).toFixed(0);
+            if (inputs.electricity > 200 && inputs.cleanEnergyShare < 40) {
+                const solarSavings = (inputs.electricity * COEFF.electricity_kwh * 0.5).toFixed(0);
                 actionItems.push(`💡 **Clean Electricity**: Increasing your renewable energy ratio to 50% reduces home energy footprint by **${solarSavings} kg CO₂/month**.`);
             }
-            if (dietVal >= 500) {
-                actionItems.push(`🥗 **Diet swap**: Switching from Meat-Lover/Mixed to Vegetarian values cuts food emissions by **${(dietVal - 200).toFixed(0)} kg CO₂/month**.`);
+            if (inputs.dietVal >= 500) {
+                actionItems.push(`🥗 **Diet swap**: Switching from Meat-Lover/Mixed to Vegetarian values cuts food emissions by **${(inputs.dietVal - 200).toFixed(0)} kg CO₂/month**.`);
             }
-            if (wasteVal > 10) {
-                actionItems.push(`🗑️ **Zero Waste Action**: Implementing strict portion plans and composting can slash food waste emissions by **${(wasteVal - 10).toFixed(0)} kg CO₂/month**.`);
+            if (inputs.wasteVal > 10) {
+                actionItems.push(`🗑️ **Zero Waste Action**: Implementing strict portion plans and composting can slash food waste emissions by **${(inputs.wasteVal - 10).toFixed(0)} kg CO₂/month**.`);
             }
-            if (!recycling) {
+            if (!inputs.recycling) {
                 actionItems.push(`♻️ **Active Recycling**: Enrolling in local glass/paper recycling programs cuts waste footprint by **15 kg CO₂/month**.`);
             }
 
@@ -867,23 +1111,25 @@ function triggerAIAnalysis() {
         
         let actionsListHTML = "";
         if (actionItems.length > 0) {
-            actionsListHTML = `<ul class="ai-bullet-list">${actionItems.map(item => `<li>${item}</li>`).join("")}</ul>`;
+            actionsListHTML = `<ul class="ai-bullet-list">${actionItems.map(item => `<li>${formatAIAdvice(item)}</li>`).join("")}</ul>`;
         }
 
         aiBubble.innerHTML = `
-            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+            <div class="avatar"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
             <div class="message-bubble">
-                <p>${coachMessage}</p>
+                <p>${formatAIAdvice(coachMessage)}</p>
                 ${actionsListHTML}
                 <p class="mt-3" style="font-size:0.82rem; color:var(--text-secondary);">Tip: Completing the challenges in the <strong>Eco Challenges</strong> tab will earn you points to climb the leaderboard!</p>
             </div>
         `;
-        aiOutput.appendChild(aiBubble);
-        aiOutput.scrollTop = aiOutput.scrollHeight;
+        DOM.aiChatOutput.appendChild(aiBubble);
+        DOM.aiChatOutput.scrollTop = DOM.aiChatOutput.scrollHeight;
 
         // Reset button state
-        analyzeBtn.disabled = false;
-        analyzeBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Perform AI Footprint Analysis`;
+        if (DOM.aiAnalyzeBtn) {
+            DOM.aiAnalyzeBtn.disabled = false;
+            DOM.aiAnalyzeBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Perform AI Footprint Analysis`;
+        }
         showToast("AI Eco-Analysis completed!");
     }, 1200);
 }
@@ -892,35 +1138,64 @@ function triggerAIAnalysis() {
 // Toast & Utilities
 // -------------------------------------------------------------
 function showToast(message) {
-    const toast = document.getElementById("toast-notification");
-    const msg = document.getElementById("toast-message");
-    msg.innerText = message;
-    
-    toast.classList.remove("hidden");
+    if (!DOM.toastNotification || !DOM.toastMessage) return;
+    DOM.toastMessage.textContent = message;
+    DOM.toastNotification.classList.remove("hidden");
     
     // Clear existing timeout if trigger repeatedly
     if (window.toastTimeout) clearTimeout(window.toastTimeout);
     
     window.toastTimeout = setTimeout(() => {
-        toast.classList.add("hidden");
+        if (DOM.toastNotification) DOM.toastNotification.classList.add("hidden");
     }, 3500);
 }
 
 function updateDateDisplay() {
     const options = { month: 'long', year: 'numeric' };
-    const today  = new Date();
-    document.getElementById("current-date").innerText = today.toLocaleDateString("en-US", options);
+    const today = new Date();
+    if (DOM.currentDate) DOM.currentDate.textContent = today.toLocaleDateString("en-US", options);
 }
 
 function rotateSmartTip() {
     const tipIndex = Math.floor(Math.random() * SMART_TIPS.length);
     const tip = SMART_TIPS[tipIndex];
-    document.getElementById("quick-tip-title").innerText = tip.title;
-    document.getElementById("quick-tip-desc").innerText = tip.desc;
+    if (DOM.quickTipTitle) DOM.quickTipTitle.textContent = tip.title;
+    if (DOM.quickTipDesc) DOM.quickTipDesc.textContent = tip.desc;
     
-    const tipIconContainer = document.querySelector(".tip-icon");
-    tipIconContainer.innerHTML = `<i class="fa-solid ${tip.icon} text-success"></i>`;
+    if (DOM.quickTipIcon) {
+        DOM.quickTipIcon.innerHTML = `<i class="fa-solid ${escapeHTML(tip.icon)} text-success" aria-hidden="true"></i>`;
+    }
 }
 
 // Rotate smart tip every 15 seconds
-setInterval(rotateSmartTip, 15000);
+if (typeof process === 'undefined' || process.env.NODE_ENV !== 'test') {
+    setInterval(rotateSmartTip, 15000);
+}
+
+// Conditional Node.js exports for testing
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        userProfile,
+        COEFF,
+        CHALLENGES,
+        SMART_TIPS,
+        mockUsers,
+        calculateEmissions,
+        escapeHTML,
+        formatAIAdvice,
+        getCalculatorInputs,
+        joinChallenge,
+        quitChallenge,
+        completeChallenge,
+        updateLeaderboard,
+        performFootprintCalculation,
+        openEditProfile,
+        addMockDataPoint,
+        switchTab,
+        switchCalcStep,
+        initTheme,
+        loadProfile,
+        saveProfile
+    };
+}
+

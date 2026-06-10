@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "description": "Carbon Footprint Tracker & Awareness Platform",
   "scripts": {
-    "start": "npx -y http-server -p 3000"
+    "start": "npx -y http-server -p 3000",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
   },
   "keywords": [
     "carbon-footprint",

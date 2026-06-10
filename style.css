@@ -1258,3 +1258,20 @@ h1, h2, h3, h4, h5, h6 {
         padding-bottom: 1.5rem;
     }
 }
+
+/* -------------------------------------------------------------
+   Keyboard Accessibility Focus Indicator Outlines
+   ------------------------------------------------------------- */
+.btn:focus-visible,
+.btn-icon:focus-visible,
+.nav-item:focus-visible,
+.calc-tab-btn:focus-visible,
+.slider:focus-visible,
+.form-control:focus-visible,
+input[type="checkbox"]:focus-visible + .checkmark,
+input[type="radio"]:focus-visible + .avatar-emoji {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--color-accent-light);
+}
+
