@@ -6,6 +6,39 @@
 const fs = require('fs');
 const path = require('path');
 
+// Mock HTMLCanvasElement.prototype.getContext to prevent virtual console errors
+HTMLCanvasElement.prototype.getContext = function(type) {
+    if (type === '2d') {
+        return {
+            fillRect: () => {},
+            clearRect: () => {},
+            getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+            putImageData: () => {},
+            createImageData: () => [],
+            setTransform: () => {},
+            drawImage: () => {},
+            save: () => {},
+            restore: () => {},
+            beginPath: () => {},
+            moveTo: () => {},
+            lineTo: () => {},
+            clip: () => {},
+            stroke: () => {},
+            fill: () => {},
+            rect: () => {},
+            arc: () => {},
+            closePath: () => {},
+            scale: () => {},
+            translate: () => {},
+            rotate: () => {},
+            arcTo: () => {},
+            transform: () => {},
+            measureText: () => ({ width: 0 }),
+        };
+    }
+    return null;
+};
+
 // Mock Chart.js globally before requiring script.js to avoid reference errors
 global.Chart = class {
     constructor(ctx, config) {
@@ -145,5 +178,51 @@ describe('EcoTrace Framework & Business Logic Tests', () => {
         // Sidebar name element validation
         const headerName = document.getElementById('header-name').textContent;
         expect(headerName).toBe('Eco Warrior A');
+    });
+
+    test('getCalculatorInputs clamps values to bounds', () => {
+        // Set out of bound values on input elements
+        document.getElementById('input-car').value = '1500';
+        document.getElementById('input-flights').value = '100';
+        document.getElementById('input-clean-energy').value = '120';
+        document.getElementById('input-gas').value = '-50';
+        
+        const inputs = script.getCalculatorInputs();
+        expect(inputs.car).toBe(1000);
+        expect(inputs.flights).toBe(50);
+        expect(inputs.cleanEnergyShare).toBe(100);
+        expect(inputs.gas).toBe(0);
+    });
+
+    test('theme initialization and toggle switches data-theme', () => {
+        // Clear theme
+        localStorage.removeItem('ecotrace_theme');
+        script.initTheme();
+        expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+
+        // Toggle theme click
+        const themeBtn = document.getElementById('theme-toggle');
+        themeBtn.dispatchEvent(new Event('click'));
+        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+        expect(localStorage.getItem('ecotrace_theme')).toBe('dark');
+
+        // Toggle back
+        themeBtn.dispatchEvent(new Event('click'));
+        expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+        expect(localStorage.getItem('ecotrace_theme')).toBe('light');
+    });
+
+    test('appendFormattedAdvice parses markdown asterisks safely without innerHTML', () => {
+        const container = document.createElement('div');
+        script.appendFormattedAdvice(container, 'Use **clean energy** or **recycling** details');
+        
+        expect(container.childNodes.length).toBe(5);
+        expect(container.childNodes[0].textContent).toBe('Use ');
+        expect(container.childNodes[1].nodeName).toBe('STRONG');
+        expect(container.childNodes[1].textContent).toBe('clean energy');
+        expect(container.childNodes[2].textContent).toBe(' or ');
+        expect(container.childNodes[3].nodeName).toBe('STRONG');
+        expect(container.childNodes[3].textContent).toBe('recycling');
+        expect(container.childNodes[4].textContent).toBe(' details');
     });
 });
